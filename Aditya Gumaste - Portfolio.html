@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Aditya Gumaste | Performance Marketing & Growth</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400&display=swap" rel="stylesheet"/>
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --bg: #0c0e10;
+    --bg2: #131618;
+    --bg3: #1a1d20;
+    --gold: #c9a84c;
+    --gold-light: #e8c97a;
+    --gold-dim: rgba(201,168,76,0.15);
+    --white: #f0ece4;
+    --muted: #7a7870;
+    --border: rgba(201,168,76,0.18);
+    --radius: 4px;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1.25rem 4rem;
+    background: rgba(12,14,16,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: 'DM Mono', monospace;
+    font-size: 1rem;
+    color: var(--gold);
+    letter-spacing: 0.08em;
+    text-decoration: none;
+  }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    font-size: 0.82rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-cta {
+    font-size: 0.82rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gold);
+    border: 1px solid var(--gold);
+    padding: 0.5rem 1.25rem;
+    border-radius: var(--radius);
+    text-decoration: none;
+    transition: background 0.2s, color 0.2s;
+  }
+  .nav-cta:hover { background: var(--gold); color: var(--bg); }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 8rem 4rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-grid-bg {
+    position: absolute; inset: 0;
+    background-image: linear-gradient(rgba(201,168,76,0.04) 1px, transparent 1px),
+                      linear-gradient(90deg, rgba(201,168,76,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+    mask-image: radial-gradient(ellipse 80% 60% at 50% 40%, black 20%, transparent 100%);
+  }
+  .hero-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.78rem;
+    letter-spacing: 0.2em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    opacity: 0; animation: fadeUp 0.6s 0.2s ease forwards;
+  }
+  h1.hero-name {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3.5rem, 8vw, 7rem);
+    font-weight: 700;
+    line-height: 1.02;
+    letter-spacing: -0.02em;
+    color: var(--white);
+    opacity: 0; animation: fadeUp 0.6s 0.35s ease forwards;
+  }
+  h1.hero-name em {
+    font-style: italic;
+    color: var(--gold);
+  }
+  .hero-tagline {
+    margin-top: 1.75rem;
+    max-width: 580px;
+    font-size: 1.1rem;
+    color: var(--muted);
+    line-height: 1.65;
+    opacity: 0; animation: fadeUp 0.6s 0.5s ease forwards;
+  }
+  .hero-tagline strong { color: var(--white); font-weight: 500; }
+  .hero-ctas {
+    display: flex; gap: 1rem; margin-top: 2.5rem;
+    opacity: 0; animation: fadeUp 0.6s 0.65s ease forwards;
+  }
+  .btn-primary {
+    background: var(--gold);
+    color: var(--bg);
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.8rem 2rem;
+    border-radius: var(--radius);
+    text-decoration: none;
+    transition: background 0.2s;
+  }
+  .btn-primary:hover { background: var(--gold-light); }
+  .btn-secondary {
+    border: 1px solid var(--border);
+    color: var(--white);
+    font-size: 0.85rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.8rem 2rem;
+    border-radius: var(--radius);
+    text-decoration: none;
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .btn-secondary:hover { border-color: var(--gold); color: var(--gold); }
+
+  .stats-row {
+    display: flex; gap: 3.5rem; margin-top: 4.5rem;
+    border-top: 1px solid var(--border); padding-top: 2.5rem;
+    opacity: 0; animation: fadeUp 0.6s 0.8s ease forwards;
+  }
+  .stat-item {}
+  .stat-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.4rem;
+    font-weight: 700;
+    color: var(--gold);
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: 0.78rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 0.35rem;
+  }
+
+  /* ── SECTION COMMONS ── */
+  section { padding: 6rem 4rem; }
+  .section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1rem;
+  }
+  h2.section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 700;
+    line-height: 1.15;
+    color: var(--white);
+    margin-bottom: 1rem;
+  }
+  h2.section-title em { font-style: italic; color: var(--gold); }
+
+  /* ── ABOUT ── */
+  #about { background: var(--bg2); }
+  .about-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 5rem;
+    margin-top: 3rem; align-items: start;
+  }
+  .about-text p { color: var(--muted); font-size: 1rem; margin-bottom: 1.25rem; }
+  .about-text p strong { color: var(--white); font-weight: 500; }
+  .about-pillars { display: flex; flex-direction: column; gap: 1.25rem; }
+  .pillar {
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.25rem 1.5rem;
+    background: var(--bg3);
+    transition: border-color 0.2s;
+  }
+  .pillar:hover { border-color: var(--gold); }
+  .pillar-icon { font-size: 1.2rem; margin-bottom: 0.6rem; }
+  .pillar h3 { font-size: 0.92rem; font-weight: 500; color: var(--white); margin-bottom: 0.3rem; }
+  .pillar p { font-size: 0.85rem; color: var(--muted); line-height: 1.55; }
+
+  /* ── BRANDS ── */
+  #brands { background: var(--bg); }
+  .brands-grid {
+    display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 2.5rem;
+  }
+  .brand-chip {
+    display: flex; align-items: center; gap: 0.6rem;
+    padding: 0.6rem 1.1rem;
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    background: var(--bg2);
+    font-size: 0.88rem;
+    color: var(--white);
+    text-decoration: none;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .brand-chip:hover { border-color: var(--gold); background: var(--gold-dim); }
+  .brand-chip img { width: 18px; height: 18px; border-radius: 3px; }
+
+  /* ── SERVICES ── */
+  #services { background: var(--bg2); }
+  .services-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem;
+    margin-top: 2.5rem;
+  }
+  .service-card {
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 2rem 1.75rem;
+    background: var(--bg3);
+    transition: border-color 0.3s, transform 0.2s;
+  }
+  .service-card:hover { border-color: var(--gold); transform: translateY(-3px); }
+  .service-card .icon { font-size: 1.6rem; margin-bottom: 1rem; }
+  .service-card h3 { font-size: 1rem; font-weight: 500; color: var(--white); margin-bottom: 0.75rem; }
+  .service-card ul { list-style: none; padding: 0; }
+  .service-card ul li {
+    font-size: 0.84rem; color: var(--muted);
+    padding: 0.3rem 0;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+  }
+  .service-card ul li:last-child { border-bottom: none; }
+  .service-card ul li::before { content: '→ '; color: var(--gold); font-size: 0.75rem; }
+
+  /* ── RESULTS ── */
+  #results { background: var(--bg); }
+  .results-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.25rem;
+    margin-top: 2.5rem;
+  }
+  .result-card {
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 2rem 1.5rem;
+    background: var(--bg2);
+    text-align: center;
+    transition: border-color 0.2s;
+  }
+  .result-card:hover { border-color: var(--gold); }
+  .result-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.8rem;
+    font-weight: 700;
+    color: var(--gold);
+    line-height: 1;
+  }
+  .result-label {
+    font-size: 0.82rem;
+    color: var(--muted);
+    margin-top: 0.5rem;
+    line-height: 1.4;
+  }
+
+  /* ── JOURNEY ── */
+  #journey { background: var(--bg2); }
+  .timeline { margin-top: 3rem; position: relative; }
+  .timeline::before {
+    content: '';
+    position: absolute; left: 180px; top: 0; bottom: 0;
+    width: 1px; background: var(--border);
+  }
+  .timeline-item {
+    display: grid; grid-template-columns: 180px 1fr;
+    gap: 2.5rem; margin-bottom: 3rem; position: relative;
+  }
+  .timeline-item::before {
+    content: '';
+    position: absolute; left: 174px; top: 8px;
+    width: 13px; height: 13px;
+    border-radius: 50%;
+    background: var(--bg2);
+    border: 2px solid var(--gold);
+  }
+  .timeline-date {
+    text-align: right;
+    padding-right: 0;
+  }
+  .timeline-date .period {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.78rem;
+    color: var(--gold);
+    letter-spacing: 0.05em;
+  }
+  .timeline-date .company {
+    font-size: 0.82rem; color: var(--muted); margin-top: 0.3rem;
+  }
+  .timeline-content { padding-left: 2rem; }
+  .timeline-content h3 {
+    font-size: 1.05rem; font-weight: 500; color: var(--white); margin-bottom: 0.75rem;
+  }
+  .timeline-content p { font-size: 0.9rem; color: var(--muted); margin-bottom: 0.5rem; }
+  .timeline-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.75rem; }
+  .tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    padding: 0.25rem 0.65rem;
+    background: var(--gold-dim);
+    color: var(--gold);
+    border-radius: 100px;
+    letter-spacing: 0.05em;
+  }
+  .highlight-stat {
+    display: inline-block;
+    margin-top: 0.75rem;
+    font-size: 0.84rem;
+    color: var(--gold-light);
+    border-left: 2px solid var(--gold);
+    padding-left: 0.75rem;
+  }
+
+  /* ── SKILLS ── */
+  #skills { background: var(--bg); }
+  .skills-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 3rem;
+    margin-top: 2.5rem;
+  }
+  .skill-group h3 {
+    font-size: 0.78rem;
+    font-family: 'DM Mono', monospace;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .skill-pills { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .skill-pill {
+    display: flex; align-items: center; gap: 0.5rem;
+    font-size: 0.85rem; color: var(--white);
+    padding: 0.45rem 0.9rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--bg2);
+  }
+  .skill-pill img { width: 16px; height: 16px; border-radius: 2px; }
+  .certs-list { display: flex; flex-direction: column; gap: 0.75rem; }
+  .cert-item {
+    display: flex; align-items: center; gap: 1rem;
+    padding: 0.9rem 1.1rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--bg2);
+  }
+  .cert-badge {
+    width: 32px; height: 32px; border-radius: 50%;
+    background: var(--gold-dim);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.7rem; color: var(--gold); font-weight: 500;
+    flex-shrink: 0;
+  }
+  .cert-name { font-size: 0.9rem; color: var(--white); }
+  .cert-issuer { font-size: 0.78rem; color: var(--muted); }
+
+  /* ── CONTACT ── */
+  #contact { background: var(--bg2); }
+  .contact-inner {
+    max-width: 700px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 3.5rem;
+    background: var(--bg3);
+    margin-top: 2.5rem;
+  }
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1.25rem; margin-top: 2rem; }
+  .contact-card {
+    padding: 1.25rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    text-decoration: none;
+    transition: border-color 0.2s;
+  }
+  .contact-card:hover { border-color: var(--gold); }
+  .contact-card .type {
+    font-size: 0.72rem;
+    font-family: 'DM Mono', monospace;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.4rem;
+  }
+  .contact-card .value { font-size: 0.88rem; color: var(--white); }
+
+  /* ── FOOTER ── */
+  footer {
+    padding: 2rem 4rem;
+    border-top: 1px solid var(--border);
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 0.8rem; color: var(--muted);
+  }
+  footer a { color: var(--gold); text-decoration: none; }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    section { padding: 4rem 1.5rem; }
+    #hero { padding: 7rem 1.5rem 3rem; }
+    .stats-row { gap: 2rem; flex-wrap: wrap; }
+    .about-grid, .skills-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    .services-grid { grid-template-columns: 1fr; }
+    .results-grid { grid-template-columns: 1fr 1fr; }
+    .timeline::before { display: none; }
+    .timeline-item { grid-template-columns: 1fr; gap: 0.25rem; }
+    .timeline-item::before { display: none; }
+    .timeline-date { text-align: left; }
+    .timeline-content { padding-left: 0; }
+    .contact-grid { grid-template-columns: 1fr; }
+    footer { flex-direction: column; gap: 1rem; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#">AG</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#brands">Brands</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#results">Results</a></li>
+    <li><a href="#journey">Journey</a></li>
+    <li><a href="#skills">Skills</a></li>
+  </ul>
+  <a class="nav-cta" href="#contact">Let's Talk</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-grid-bg"></div>
+  <div class="hero-label">Performance Marketing &amp; Growth</div>
+  <h1 class="hero-name">Aditya<br/><em>Gumaste.</em></h1>
+  <p class="hero-tagline">
+    Launching campaigns is easy.<br/>
+    <strong>Turning media spend into measurable business growth</strong> — across BFSI, FMCG, B2B and eCommerce — is where I thrive.
+  </p>
+  <div class="hero-ctas">
+    <a class="btn-primary" href="#journey">See My Journey</a>
+    <a class="btn-secondary" href="#contact">Get In Touch</a>
+  </div>
+  <div class="stats-row">
+    <div class="stat-item">
+      <div class="stat-number">7+</div>
+      <div class="stat-label">Years Experience</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number">4</div>
+      <div class="stat-label">Global Markets</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number">50%</div>
+      <div class="stat-label">Account Opens Lift</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number">2×</div>
+      <div class="stat-label">ROAS for Apple Books</div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-label">About Me</div>
+  <h2 class="section-title">7 Years of Turning<br/><em>Budgets into Growth</em></h2>
+  <div class="about-grid">
+    <div class="about-text">
+      <p>I'm a <strong>Performance Marketing &amp; Growth Strategy</strong> professional with 7 years of experience driving data-led user acquisition and conversion optimisation across BFSI, B2B, FMCG, and tech ecosystems.</p>
+      <p>My career has taken me from Mumbai to London and back — working at some of the world's leading media agencies including <strong>WPP, DentsuX, Omnicom, and Performics</strong> — managing global accounts for brands like Apple, Colgate, and Citibank.</p>
+      <p>Currently at <strong>WPP Media</strong>, I'm shaping first-party data strategy, audience activation, and AI-led media optimisation across Meta, Google, YouTube, and programmatic platforms.</p>
+      <p>I operate across the full funnel — from first impression to lifetime value — with one obsession: <strong>real business outcomes, not vanity metrics.</strong></p>
+    </div>
+    <div class="about-pillars">
+      <div class="pillar">
+        <div class="pillar-icon">📊</div>
+        <h3>Data-led over gut-led</h3>
+        <p>Every decision is anchored in performance data, audience signals, and measurable business KPIs — not assumptions.</p>
+      </div>
+      <div class="pillar">
+        <div class="pillar-icon">🎯</div>
+        <h3>First-party data strategy</h3>
+        <p>Building audience activation roadmaps that reduce reliance on third-party cookies while improving targeting precision.</p>
+      </div>
+      <div class="pillar">
+        <div class="pillar-icon">🤖</div>
+        <h3>AI-led media optimisation</h3>
+        <p>Partnering with platforms on AI-driven cross-video, Demand Gen, and automated bidding strategies to scale efficiently.</p>
+      </div>
+      <div class="pillar">
+        <div class="pillar-icon">🌍</div>
+        <h3>Global perspective</h3>
+        <p>Experience across EMEA, APAC, and South Asia — navigating different market dynamics, platforms, and consumer behaviours.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BRANDS -->
+<section id="brands">
+  <div class="section-label">Brands</div>
+  <h2 class="section-title">Brands I've <em>Worked On</em></h2>
+  <p style="color:var(--muted); margin-bottom:0.5rem;">From global enterprise to challenger brands — across BFSI, FMCG, Tech, and B2B.</p>
+  <div class="brands-grid reveal">
+    <a class="brand-chip" href="https://www.citibank.com" target="_blank">
+      <img src="https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://citibank.com&size=128" alt="Citibank"/>
+      Citibank
+    </a>
+    <a class="brand-chip" href="https://www.apple.com" target="_blank">
+      <img src="https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://apple.com&size=128" alt="Apple"/>
+      Apple
+    </a>
+    <a class="brand-chip" href="https://www.colgate.com" target="_blank">
+      <img src="https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://colgate.com&size=128" alt="Colgate"/>
+      Colgate
+    </a>
+    <a class="brand-chip" href="https://www.pg.com" target="_blank">
+      <img src="https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://pg.com&size=128" alt="P&G"/>
+      P&amp;G
+    </a>
+    <a class="brand-chip" href="https://www.bosch.com" target="_blank">
+      <img src="https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://bosch.com&size=128" alt="Bosch"/>
+      Bosch
+    </a>
+    <a class="brand-chip" href="https://www.idfcfirstbank.com" target="_blank">
+      <img src="https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://idfcfirstbank.com&size=128" alt="IDFC"/>
+      IDFC First Bank
+    </a>
+    <a class="brand-chip" href="https://www.texascapitalbank.com" target="_blank">
+      <img src="https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://texascapitalbank.com&size=128" alt="Texas Capital Bank"/>
+      Texas Capital Bank
+    </a>
+    <a class="brand-chip" href="#">
+      <span style="width:18px;height:18px;border-radius:3px;background:rgba(201,168,76,0.2);display:flex;align-items:center;justify-content:center;font-size:10px;color:var(--gold);">+</span>
+      B2B &amp; eCommerce Clients
+    </a>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-label">What I Do</div>
+  <h2 class="section-title">Where I <em>Add Value</em></h2>
+  <div class="services-grid reveal">
+    <div class="service-card">
+      <div class="icon">🔍</div>
+      <h3>Paid Search (SEM)</h3>
+      <ul>
+        <li>Google Ads campaign strategy &amp; build</li>
+        <li>Search, PMax &amp; Performance Max</li>
+        <li>Keyword architecture &amp; match type strategy</li>
+        <li>Smart Bidding &amp; bid automation</li>
+      </ul>
+    </div>
+    <div class="service-card">
+      <div class="icon">📱</div>
+      <h3>Paid Social &amp; Video</h3>
+      <ul>
+        <li>Meta Ads campaign management</li>
+        <li>YouTube &amp; Demand Gen strategy</li>
+        <li>AI-led cross-video optimisation</li>
+        <li>Audience segmentation by funnel stage</li>
+      </ul>
+    </div>
+    <div class="service-card">
+      <div class="icon">🧠</div>
+      <h3>First-Party Data Strategy</h3>
+      <ul>
+        <li>Audience activation roadmaps</li>
+        <li>Customer match &amp; lookalike strategy</li>
+        <li>CRM &amp; data clean room integration</li>
+        <li>Post-cookie measurement planning</li>
+      </ul>
+    </div>
+    <div class="service-card">
+      <div class="icon">📊</div>
+      <h3>Programmatic &amp; Display</h3>
+      <ul>
+        <li>DV360 &amp; programmatic buying</li>
+        <li>Dynamic retargeting strategies</li>
+        <li>Full-funnel eCommerce campaigns</li>
+        <li>Cart-to-purchase conversion optimisation</li>
+      </ul>
+    </div>
+    <div class="service-card">
+      <div class="icon">📈</div>
+      <h3>Advanced Measurement</h3>
+      <ul>
+        <li>GA4 &amp; GTM setup and QA</li>
+        <li>Attribution modelling</li>
+        <li>Cross-platform reporting</li>
+        <li>MMM &amp; incrementality testing</li>
+      </ul>
+    </div>
+    <div class="service-card">
+      <div class="icon">👥</div>
+      <h3>Team &amp; Stakeholder Leadership</h3>
+      <ul>
+        <li>Multi-agency collaboration</li>
+        <li>Creative, analytics &amp; tech alignment</li>
+        <li>Senior stakeholder reporting</li>
+        <li>Campaign governance &amp; QA frameworks</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- RESULTS -->
+<section id="results">
+  <div class="section-label">Real Impact</div>
+  <h2 class="section-title">Results That <em>Actually Matter</em></h2>
+  <div class="results-grid reveal">
+    <div class="result-card">
+      <div class="result-number">50%</div>
+      <div class="result-label">Increase in account opens for Bask Bank in first 6 months</div>
+    </div>
+    <div class="result-card">
+      <div class="result-number">2×</div>
+      <div class="result-label">ROAS doubled for Apple Books across Germany &amp; Japan</div>
+    </div>
+    <div class="result-card">
+      <div class="result-number">25%</div>
+      <div class="result-label">CPA reduction via audience segmentation &amp; bid automation</div>
+    </div>
+    <div class="result-card">
+      <div class="result-number">28%</div>
+      <div class="result-label">Improvement in cart-to-purchase conversion rate (eCommerce)</div>
+    </div>
+  </div>
+</section>
+
+<!-- JOURNEY -->
+<section id="journey">
+  <div class="section-label">Work History</div>
+  <h2 class="section-title">The Journey <em>So Far</em></h2>
+  <div class="timeline reveal">
+
+    <div class="timeline-item">
+      <div class="timeline-date">
+        <div class="period">Sep 2025 → Present</div>
+        <div class="company">WPP Media · Mumbai</div>
+      </div>
+      <div class="timeline-content">
+        <h3>Associate Director</h3>
+        <p>Led first-party data strategy and activation roadmap for Colgate across Meta, YouTube, Demand Gen, and programmatic. Partnered with planning, activation and internal stakeholders on AI-led cross-video optimisation and advanced measurement.</p>
+        <div class="timeline-tags">
+          <span class="tag">First-Party Data</span>
+          <span class="tag">AI Optimisation</span>
+          <span class="tag">Colgate</span>
+          <span class="tag">Programmatic</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-date">
+        <div class="period">Dec 2023 → Jul 2025</div>
+        <div class="company">Gravity Global · London</div>
+      </div>
+      <div class="timeline-content">
+        <h3>Digital Media Manager</h3>
+        <p>Led performance marketing &amp; growth strategy for clients across BFSI, Real Estate, B2B SaaS &amp; Healthcare, focusing on lead generation, user acquisition, and lifecycle optimisation. Scaled high-budget paid media campaigns and increased account opens by 50% for Bask Bank in the first 6 months. Exceeded account opens targets by 20% for 3 consecutive months.</p>
+        <div class="highlight-stat">↑ 50% account opens for Bask Bank · ↑ 20% above targets for 3 months</div>
+        <div class="timeline-tags">
+          <span class="tag">BFSI</span>
+          <span class="tag">B2B SaaS</span>
+          <span class="tag">Lead Gen</span>
+          <span class="tag">Bask Bank</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-date">
+        <div class="period">Jan 2023 → Dec 2023</div>
+        <div class="company">DentsuX · London</div>
+      </div>
+      <div class="timeline-content">
+        <h3>Paid Search Senior Executive</h3>
+        <p>Managed global paid search for Apple Services across EMEA, Japan, Singapore, and the US, leading a team of 4. Implemented an eCommerce-focused Performance strategy for Apple Books, leveraging audience segmentation and bidding automation to double ROAS across key markets including Germany and Japan.</p>
+        <div class="highlight-stat">2× ROAS for Apple Books · Markets: EMEA, Japan, Singapore, US</div>
+        <div class="timeline-tags">
+          <span class="tag">Apple</span>
+          <span class="tag">Global</span>
+          <span class="tag">Team Lead (4)</span>
+          <span class="tag">ROAS Doubling</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-date">
+        <div class="period">Sep 2022 → Jan 2023</div>
+        <div class="company">Omnicom Media Group · London</div>
+      </div>
+      <div class="timeline-content">
+        <h3>Paid Search Senior Executive</h3>
+        <p>Executed full-funnel eCommerce campaigns combining high-intent search targeting with dynamic retargeting, improving cart-to-purchase conversion rate by 28% for a retail-focused account. Streamlined cross-platform reporting and collaborated with senior stakeholders to improve efficiency.</p>
+        <div class="highlight-stat">+28% cart-to-purchase conversion rate</div>
+        <div class="timeline-tags">
+          <span class="tag">eCommerce</span>
+          <span class="tag">Retargeting</span>
+          <span class="tag">CRO</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-date">
+        <div class="period">Jul 2018 → Aug 2021</div>
+        <div class="company">Performics India · Mumbai</div>
+      </div>
+      <div class="timeline-content">
+        <h3>Associate</h3>
+        <p>Optimised multi-channel campaigns (Search, Display, Social), exceeding account opens targets by 20% for 3 months. Reduced CPA by 25% through audience segmentation &amp; bid automation for a banking client in the Indonesia market. Worked on global paid media strategy, collaborating across creative, analytics &amp; tech teams.</p>
+        <div class="highlight-stat">−25% CPA · Indonesia banking market</div>
+        <div class="timeline-tags">
+          <span class="tag">Multi-channel</span>
+          <span class="tag">BFSI</span>
+          <span class="tag">CPA Reduction</span>
+          <span class="tag">Indonesia</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-label">Skills &amp; Certifications</div>
+  <h2 class="section-title">In My <em>Arsenal</em></h2>
+  <div class="skills-grid reveal">
+    <div>
+      <div class="skill-group">
+        <h3>Paid Media Platforms</h3>
+        <div class="skill-pills">
+          <div class="skill-pill"><img src="https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://ads.google.com&size=32" alt=""/>Google Ads</div>
+          <div class="skill-pill"><img src="https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://meta.com&size=32" alt=""/>Meta Ads</div>
+          <div class="skill-pill"><img src="https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://youtube.com&size=32" alt=""/>YouTube Ads</div>
+          <div class="skill-pill"><img src="https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://marketingplatform.google.com&size=32" alt=""/>DV360</div>
+          <div class="skill-pill"><img src="https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://ads.microsoft.com&size=32" alt=""/>Bing Ads</div>
+        </div>
+      </div>
+      <div class="skill-group" style="margin-top:1.75rem;">
+        <h3>Strategy &amp; Approach</h3>
+        <div class="skill-pills">
+          <div class="skill-pill">Performance Marketing</div>
+          <div class="skill-pill">First-Party Data</div>
+          <div class="skill-pill">Full-Funnel Strategy</div>
+          <div class="skill-pill">AI-led Optimisation</div>
+          <div class="skill-pill">Lead Generation</div>
+          <div class="skill-pill">Media Planning</div>
+          <div class="skill-pill">Team Leadership</div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="skill-group">
+        <h3>Certifications</h3>
+        <div class="certs-list">
+          <div class="cert-item">
+            <div class="cert-badge">G</div>
+            <div>
+              <div class="cert-name">Google Ads Search Certification</div>
+              <div class="cert-issuer">Google · Certified</div>
+            </div>
+          </div>
+          <div class="cert-item">
+            <div class="cert-badge">M</div>
+            <div>
+              <div class="cert-name">Meta Ads Certification</div>
+              <div class="cert-issuer">Meta · Certified</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="skill-group" style="margin-top:1.75rem;">
+        <h3>Education</h3>
+        <div class="certs-list">
+          <div class="cert-item">
+            <div class="cert-badge" style="font-size:0.6rem;">MSc</div>
+            <div>
+              <div class="cert-name">MSc International Business Management</div>
+              <div class="cert-issuer">Coventry University · 2021–2022</div>
+            </div>
+          </div>
+          <div class="cert-item">
+            <div class="cert-badge" style="font-size:0.6rem;">BE</div>
+            <div>
+              <div class="cert-name">Bachelor of Engineering</div>
+              <div class="cert-issuer">University of Mumbai · 2014–2017</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-label">Contact</div>
+  <h2 class="section-title">Let's Build Something<br/><em>That Actually Moves the Business</em></h2>
+  <div class="contact-inner reveal">
+    <p style="color:var(--muted);">Whether it's scaling a stalled campaign, shaping a first-party data strategy, or leading a performance marketing function — let's talk.</p>
+    <div class="contact-grid">
+      <a class="contact-card" href="mailto:adityagumaste250@gmail.com">
+        <div class="type">Email</div>
+        <div class="value">adityagumaste250@gmail.com</div>
+      </a>
+      <a class="contact-card" href="tel:+919967290701">
+        <div class="type">Phone</div>
+        <div class="value">+91 99672 90701</div>
+      </a>
+      <a class="contact-card" href="https://www.linkedin.com/in/" target="_blank">
+        <div class="type">LinkedIn</div>
+        <div class="value">Connect with me</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span>© 2026 Aditya Gumaste · Performance Marketing &amp; Growth · Mumbai</span>
+  <a href="#hero">Back to top ↑</a>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
